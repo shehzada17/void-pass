@@ -1,0 +1,304 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #090910;
+  color: #f3f1fa;
+  font-family: 'Space Grotesk', sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.app { overflow: hidden; min-height: 100vh; }
+
+.navbar {
+  max-width: 1240px;
+  height: 82px;
+  padding: 0 25px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff12;
+}
+.brand { font-family: Syne, sans-serif; font-size: 21px; font-weight: 800; }
+.brand span { color: #a78bff; margin-left: 4px; }
+.nav-links { display: flex; gap: 30px; color: #9997a8; font-size: 13px; }
+.nav-links a:hover { color: white; }
+.wallet-btn {
+  background: #17151f;
+  border: 1px solid #383344;
+  border-radius: 9px;
+  padding: 12px 18px;
+  color: white;
+}
+.hero {
+  max-width: 1240px;
+  min-height: 620px;
+  margin: auto;
+  padding: 75px 25px 50px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 40px;
+}
+.eyebrow { color: #a58aff; font-size: 11px; letter-spacing: 2px; }
+.hero h1 {
+  font-family: Syne, sans-serif;
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 1;
+  letter-spacing: -3px;
+  margin: 25px 0;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, #c2a7ff, #784df3, #e0c4ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.description { color: #9897a7; font-size: 14px; line-height: 1.9; max-width: 450px; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.primary, .secondary { padding: 14px 18px; border-radius: 9px; font-size: 13px; }
+.primary { background: linear-gradient(110deg, #8358fa, #6940dc); }
+.secondary { background: #12121a; border: 1px solid #2b2937; color: #c6c2d1; }
+.stats { display: flex; gap: 22px; align-items: center; margin-top: 50px; }
+.stats div { display: flex; flex-direction: column; gap: 8px; }
+.stats strong { font-family: Syne, sans-serif; font-size: 23px; }
+.stats small { color: #79788a; font-size: 9px; letter-spacing: 1px; }
+
+.hero-right { position: relative; min-height: 450px; display: grid; place-items: center; }
+.nft-card {
+  width: 350px;
+  max-width: 100%;
+  height: 410px;
+  position: relative;
+  padding: 22px;
+  border: 1px solid #383147;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 45%, #4c3181, transparent 52%), linear-gradient(145deg, #1d1b2c, #0c0c14);
+  box-shadow: 0 35px 100px #0008;
+}
+.card-top { display: flex; justify-content: space-between; color: #9290a4; font-size: 9px; letter-spacing: 1px; }
+.orb {
+  width: 175px;
+  height: 175px;
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #e3d7ff, #8d64ec 20%, #42277c 50%, #11111d 75%);
+  box-shadow: 0 0 55px #9058ff55, inset -20px -20px 45px #05050d;
+}
+.orb::before, .orb::after {
+  content: '';
+  position: absolute;
+  inset: -22px;
+  border: 1px solid #b9a0ff80;
+  border-radius: 50%;
+  transform: scaleY(.48) rotate(-25deg);
+}
+.orb::after { transform: scaleY(.6) rotate(55deg); border-color: #b9a0ff40; }
+.orb-inner {
+  position: absolute;
+  inset: 35px;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #e4d7ff;
+  font-size: 38px;
+}
+.card-bottom { position: absolute; bottom: 22px; left: 22px; }
+.card-bottom small { color: #9290a3; font-size: 9px; letter-spacing: 2px; }
+.card-bottom h2 { font-family: Syne, sans-serif; margin: 8px 0; font-size: 22px; }
+.floating {
+  position: absolute;
+  padding: 11px 14px;
+  background: #16141f;
+  border: 1px solid #39334c;
+  color: #c9baff;
+  border-radius: 9px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.tag1 { top: 60px; right: 0; }
+.tag2 { bottom: 45px; left: 0; }
+
+.mint-section { padding: 35px 20px; }
+.mint-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #292735;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #15141d, #0e0e15);
+}
+.mint-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.mint-heading small, .about small { color: #a58aff; font-size: 10px; letter-spacing: 2px; }
+.mint-heading h2 { font-family: Syne, sans-serif; margin: 8px 0; font-size: 27px; }
+.badge { background: #7650eb20; border: 1px solid #7851d940; padding: 9px 12px; border-radius: 8px; color: #ad91ff; font-size: 10px; }
+.progress-text { display: flex; justify-content: space-between; color: #9290a0; font-size: 12px; margin-bottom: 12px; }
+.progress { height: 6px; background: #262431; border-radius: 10px; margin-bottom: 25px; }
+.progress div { width: 0; height: 100%; background: #895cff; }
+.fee { display: flex; justify-content: space-between; border-bottom: 1px solid #25232f; padding: 17px 0; color: #9694a3; font-size: 13px; }
+.fee strong { color: #f1eff7; font-size: 13px; }
+.mint-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(100deg, #7651e9, #8d66ff);
+  opacity: .6;
+}
+.note { text-align: center; color: #777586; font-size: 10px; margin-top: 15px; }
+.about {
+  max-width: 1240px;
+  padding: 90px 25px;
+  margin: auto;
+  border-top: 1px solid #211f2b;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+.about h2 { font-family: Syne, sans-serif; font-size: 42px; line-height: 1.1; }
+.about p { max-width: 480px; color: #9997a8; line-height: 2; font-size: 14px; align-self: center; }
+footer {
+  max-width: 1240px;
+  margin: auto;
+  padding: 25px;
+  border-top: 1px solid #211f2b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #747283;
+  font-size: 10px;
+}
+
+@media(max-width: 850px) {
+  .hero { grid-template-columns: 1fr; padding-top: 50px; }
+  .hero-right { min-height: 450px; }
+  .about { flex-direction: column; padding: 65px 25px; }
+  .about p { align-self: auto; }
+}
+@media(max-width: 550px) {
+  .navbar { padding: 0 16px; height: 70px; }
+  .nav-links { display: none; }
+  .wallet-btn { padding: 10px; font-size: 11px; }
+  .hero { padding: 45px 20px 25px; }
+  .hero h1 { font-size: 53px; letter-spacing: -2px; }
+  .stats { gap: 14px; margin-top: 38px; }
+  .stats strong { font-size: 18px; }
+  .stats small { font-size: 7px; }
+  .hero-right { min-height: 400px; }
+  .nft-card { width: 300px; height: 370px; }
+  .orb { width: 155px; height: 155px; }
+  .tag1 { top: 25px; }
+  .tag2 { bottom: 25px; }
+  .mint-card { padding: 22px 18px; }
+  .about h2 { font-size: 35px; }
+  footer { flex-wrap: wrap; }
+}
+
+/* VOID PASS — NFT Quantity Selector */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 22px 0;
+  padding: 14px;
+  background: rgba(124, 58, 237, 0.07);
+  border: 1px solid rgba(167, 112, 255, 0.18);
+  border-radius: 16px;
+}
+
+.quantity-control button {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(168, 115, 255, 0.35);
+  background: linear-gradient(145deg, #211336, #120d1f);
+  color: #d6b8ff;
+  font-size: 27px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quantity-control button:hover {
+  background: linear-gradient(145deg, #783be0, #5223a5);
+  color: #ffffff;
+  border-color: #a879ff;
+  box-shadow: 0 0 18px rgba(139, 75, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.quantity-control button:active {
+  transform: scale(0.94);
+}
+
+.quantity-control span {
+  min-width: 36px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  text-shadow: 0 0 14px rgba(164, 105, 255, 0.4);
+}
+
+@media (max-width: 480px) {
+  .quantity-control {
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .quantity-control button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* VOID PASS — Wallet Mint Counter */
+.wallet-counter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 8px;
+}
+
+.wallet-counter > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(104, 55, 173, 0.17), rgba(25, 17, 40, 0.7));
+  border: 1px solid rgba(161, 111, 255, 0.2);
+}
+
+.wallet-counter small {
+  color: #a99abf;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+
+.wallet-counter strong {
+  color: #e5d2ff;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .wallet-counter > div {
+    padding: 13px;
+  }
+
+  .wallet-counter strong {
+    font-size: 21px;
+  }
+}

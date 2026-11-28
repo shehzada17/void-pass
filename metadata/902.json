@@ -1,0 +1,15 @@
+{
+  "name": "VOID PASS #902",
+  "description": "VOID PASS - a digital identity from the void.",
+  "image": "ipfs://bafybeia4cmpwdjytps7dp7bgmxwp3s5ztogajh5sbwidh45spgutj2q43m",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "VOID PASS"
+    },
+    {
+      "trait_type": "Edition",
+      "value": 902
+    }
+  ]
+}
