@@ -1,6 +1,19 @@
-﻿import { describe, it } from "mocha";
+
+import { describe, it } from "mocha";
 import { expect } from "chai";
 import { network } from "hardhat";
+
+async function expectRevert(promise: Promise<unknown>) {
+  let reverted = false;
+
+  try {
+    await promise;
+  } catch {
+    reverted = true;
+  }
+
+  expect(reverted).to.equal(true);
+}
 
 describe("VOIDPass", function () {
   async function deployPass() {
@@ -15,94 +28,98 @@ describe("VOIDPass", function () {
     return { ethers, nft, wallet, recipient, secondWallet, fee };
   }
 
-  it("allows minting 1 NFT with exact fee", async function () {
-    const { nft, wallet, fee } = await deployPass();
-    await nft.mint(1, { value: fee });
+  it("allows the first NFT for free", async function () {
+    const { ethers, nft, wallet, recipient } = await deployPass();
+    const before = await ethers.provider.getBalance(recipient.address);
+
+    await nft.mint(1);
+
+    const after = await ethers.provider.getBalance(recipient.address);
+
     expect(await nft.totalMinted()).to.equal(1n);
     expect(await nft.mintedByWallet(wallet.address)).to.equal(1n);
+    expect(after - before).to.equal(0n);
   });
 
-  it("allows minting 10 NFTs with exact fee", async function () {
-    const { nft, wallet, fee } = await deployPass();
-    await nft.mint(10, { value: fee * 10n });
+  it("charges for 9 NFTs when minting 10 for the first time", async function () {
+    const { ethers, nft, wallet, recipient, fee } = await deployPass();
+    const before = await ethers.provider.getBalance(recipient.address);
+
+    await nft.mint(10, { value: fee * 9n });
+
+    const after = await ethers.provider.getBalance(recipient.address);
+
     expect(await nft.totalMinted()).to.equal(10n);
+    expect(await nft.mintedByWallet(wallet.address)).to.equal(10n);
+    expect(after - before).to.equal(fee * 9n);
+  });
+
+  it("charges one fee when minting 2 NFTs for the first time", async function () {
+    const { nft, fee } = await deployPass();
+    await nft.mint(2, { value: fee });
+    expect(await nft.totalMinted()).to.equal(2n);
+  });
+
+  it("charges for every NFT after the free first NFT", async function () {
+    const { nft, fee, wallet } = await deployPass();
+    await nft.mint(1);
+    await nft.mint(1, { value: fee });
+    expect(await nft.mintedByWallet(wallet.address)).to.equal(2n);
+  });
+
+  it("allows 9 paid NFTs after the free first NFT", async function () {
+    const { nft, fee, wallet } = await deployPass();
+    await nft.mint(1);
+    await nft.mint(9, { value: fee * 9n });
     expect(await nft.mintedByWallet(wallet.address)).to.equal(10n);
   });
 
-  it("rejects minting without fee", async function () {
+  it("rejects incorrect payment", async function () {
+    const { nft, fee } = await deployPass();
+
+    await expectRevert(nft.mint(2, { value: fee - 1n }));
+    await expectRevert(nft.mint(2, { value: fee + 1n }));
+
+    expect(await nft.totalMinted()).to.equal(0n);
+  });
+
+  it("rejects minting 11 NFTs", async function () {
     const { nft } = await deployPass();
-    await expect(nft.mint(1)).to.be.rejected;
+    await expectRevert(nft.mint(11));
     expect(await nft.totalMinted()).to.equal(0n);
   });
 
-  it("rejects incorrect fee", async function () {
-    const { ethers } = await network.connect();
-    const [wallet, recipient] = await ethers.getSigners();
-    const nft = await ethers.deployContract("VOIDPass", ["", recipient.address]);
-    await nft.waitForDeployment();
-    const fee = ethers.parseEther("0.00018");
-    await expect(nft.mint(1, { value: fee - 1n })).to.be.rejected;
-    expect(await nft.totalMinted()).to.equal(0n);
+  it("enforces the wallet limit across multiple mints", async function () {
+    const { nft, fee, wallet } = await deployPass();
+
+    await nft.mint(1);
+    await nft.mint(9, { value: fee * 9n });
+
+    await expectRevert(nft.mint(1, { value: fee }));
+    expect(await nft.mintedByWallet(wallet.address)).to.equal(10n);
   });
 
-  it("rejects minting 11 NFTs at once", async function () {
-    const { ethers } = await network.connect();
-    const [wallet, recipient] = await ethers.getSigners();
-    const nft = await ethers.deployContract("VOIDPass", ["", recipient.address]);
-    await nft.waitForDeployment();
-    const fee = ethers.parseEther("0.00018");
-    await expect(nft.mint(11, { value: fee * 11n })).to.be.rejected;
-    expect(await nft.totalMinted()).to.equal(0n);
-  });
+  it("gives each wallet its own free first NFT", async function () {
+    const { nft, secondWallet } = await deployPass();
 
-  it("enforces wallet limit across multiple mints", async function () {
-    const { nft, wallet, fee } = await deployPass();
-    await nft.mint(6, { value: fee * 6n });
-    await expect(nft.mint(5, { value: fee * 5n })).to.be.rejected;
-    expect(await nft.mintedByWallet(wallet.address)).to.equal(6n);
-  });
+    await nft.mint(1);
+    await nft.connect(secondWallet).mint(1);
 
-  it("allows a second wallet its own 10 NFT limit", async function () {
-    const { nft, secondWallet, fee } = await deployPass();
-    await nft.mint(10, { value: fee * 10n });
-    await nft.connect(secondWallet).mint(10, { value: fee * 10n });
-    expect(await nft.totalMinted()).to.equal(20n);
-    expect(await nft.mintedByWallet(secondWallet.address)).to.equal(10n);
-  });
-
-  it("transfers exact mint fee to recipient", async function () {
-    const { nft, recipient, fee } = await deployPass();
-    const balanceBefore = await recipient.provider.getBalance(recipient.address);
-    await nft.mint(1, { value: fee });
-    const balanceAfter = await recipient.provider.getBalance(recipient.address);
-    expect(balanceAfter - balanceBefore).to.equal(fee);
+    expect(await nft.mintedByWallet(secondWallet.address)).to.equal(1n);
+    expect(await nft.totalMinted()).to.equal(2n);
   });
 
   it("rejects quantity zero", async function () {
     const { nft } = await deployPass();
-    await expect(nft.mint(0)).to.be.rejected;
+    await expectRevert(nft.mint(0));
     expect(await nft.totalMinted()).to.equal(0n);
+  });
+
+  it("rejects a zero address fee recipient", async function () {
+    const { ethers } = await network.connect();
+
+    await expectRevert(
+      ethers.deployContract("VOIDPass", ["", ethers.ZeroAddress])
+    );
   });
 });
-  it("rejects overpayment", async function () {
-    const { ethers } = await network.connect();
-    const [wallet, recipient] = await ethers.getSigners();
-    const nft = await ethers.deployContract("VOIDPass", ["", recipient.address]);
-    await nft.waitForDeployment();
-    const fee = ethers.parseEther("0.00018");
-
-    await expect(
-      nft.mint(1, { value: fee + 1n })
-    ).to.be.rejected;
-
-    expect(await nft.totalMinted()).to.equal(0n);
-  });
-
-  it("rejects zero address as fee recipient", async function () {
-    const { ethers } = await network.connect();
-
-    await expect(
-      ethers.deployContract("VOIDPass", ["", ethers.ZeroAddress])
-    ).to.be.rejected;
-  });
-

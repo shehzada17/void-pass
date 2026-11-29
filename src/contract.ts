@@ -1,4 +1,4 @@
-export const CONTRACT_ADDRESS = "0x1eA4C8Da8A6e34cEbd3eBC850f48DE8DE528E01C";
+﻿export const CONTRACT_ADDRESS = "0xa4A7b50a04a288c52C41dB2f93c56e69f04F8775";
 
 export const CONTRACT_ABI = [
   "function MAX_SUPPLY() view returns (uint256)",
@@ -9,4 +9,5 @@ export const CONTRACT_ABI = [
   "function feeRecipient() view returns (address)",
   "function mint(uint256 quantity) payable",
   "function tokenURI(uint256 tokenId) view returns (string)",
+  "event BatchMinted(address indexed recipient, uint256 quantity)",
 ];

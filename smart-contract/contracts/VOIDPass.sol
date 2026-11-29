@@ -1,3 +1,4 @@
+
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -33,12 +34,22 @@ contract VOIDPass is ERC721, Ownable, ReentrancyGuard {
     function mint(uint256 quantity) external payable nonReentrant {
         require(quantity > 0, "Quantity must be at least 1");
         require(totalMinted + quantity <= MAX_SUPPLY, "Max supply reached");
+
+        uint256 alreadyMinted = mintedByWallet[msg.sender];
+
         require(
-            mintedByWallet[msg.sender] + quantity <= MAX_PER_WALLET,
+            alreadyMinted + quantity <= MAX_PER_WALLET,
             "Wallet mint limit exceeded"
         );
 
-        uint256 requiredFee = MINT_FEE * quantity;
+        uint256 freeQuantity = alreadyMinted == 0 ? 1 : 0;
+        if (freeQuantity > quantity) {
+            freeQuantity = quantity;
+        }
+
+        uint256 paidQuantity = quantity - freeQuantity;
+        uint256 requiredFee = MINT_FEE * paidQuantity;
+
         require(msg.value == requiredFee, "Incorrect BNB fee");
 
         mintedByWallet[msg.sender] += quantity;
@@ -50,19 +61,34 @@ contract VOIDPass is ERC721, Ownable, ReentrancyGuard {
             _safeMint(msg.sender, firstTokenId + i);
         }
 
-        (bool success, ) = feeRecipient.call{value: requiredFee}("");
-        require(success, "Fee transfer failed");
+        if (requiredFee > 0) {
+            (bool success, ) = feeRecipient.call{value: requiredFee}("");
+            require(success, "Fee transfer failed");
 
-        emit FeePaid(msg.sender, quantity, requiredFee);
+            emit FeePaid(msg.sender, paidQuantity, requiredFee);
+        }
+
         emit BatchMinted(msg.sender, quantity);
     }
 
-    function tokenURI(uint256 tokenId) public view override returns (string memory) {
-    require(_ownerOf(tokenId) != address(0), "URI query for nonexistent token");
+    function tokenURI(uint256 tokenId)
+        public
+        view
+        override
+        returns (string memory)
+    {
+        require(
+            _ownerOf(tokenId) != address(0),
+            "URI query for nonexistent token"
+        );
 
-    return string.concat(baseTokenURI, Strings.toString(tokenId), ".json");
-}
- 
+        return string.concat(
+            baseTokenURI,
+            Strings.toString(tokenId),
+            ".json"
+        );
+    }
+
     function setBaseURI(string calldata newBaseURI) external onlyOwner {
         baseTokenURI = newBaseURI;
     }
