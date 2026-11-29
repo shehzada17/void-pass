@@ -229,7 +229,7 @@ function App() {
         <div className="nav-links">
           <a href="#home">Home</a>
           <a href="#collection">Collection</a>
-          <a href="#mint">Mint</a>
+          <a href="#mint">Mint</a><a href="#prompt">Prompt</a>
         </div>
         <button className="wallet-btn" onClick={connectWallet}>
           {wallet
@@ -337,7 +337,7 @@ function App() {
         </section>
 
         <section className="agent-mint" id="agent-mint">
-          <div className="agent-mint-heading">
+          <div className="agent-mint-heading" id="prompt">
             <small>AI-POWERED NFT MINTING</small>
             <h2>Mint with Binance Agentic Wallet.</h2>
             <p>Copy this prompt and give it to your AI agent to help mint your VOID PASS NFT.</p>
