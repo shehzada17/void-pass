@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import { BrowserProvider, JsonRpcProvider, Contract, formatEther } from 'ethers'
+import { BrowserProvider, JsonRpcProvider, Contract } from 'ethers'
 import './App.css'
 import { CONTRACT_ADDRESS, CONTRACT_ABI } from './contract'
 
@@ -26,7 +26,7 @@ function App() {
   const [mintedCount, setMintedCount] = useState(0)
   const [maxSupply, setMaxSupply] = useState(10000)
   const [maxPerWallet, setMaxPerWallet] = useState(10)
-  const [mintFee, setMintFee] = useState('0.00018')
+
   const [loading, setLoading] = useState(false)
 
   const remaining = Math.max(0, maxPerWallet - mintedCount)
@@ -96,17 +96,16 @@ function App() {
     try {
       const contract = await getContract(true)
 
-      const [minted, supply, limit, fee] = await Promise.all([
+      const [minted, supply, limit] = await Promise.all([
         contract.totalMinted(),
         contract.MAX_SUPPLY(),
         contract.MAX_PER_WALLET(),
-        contract.MINT_FEE(),
       ])
 
       setTotalMinted(Number(minted))
       setMaxSupply(Number(supply))
       setMaxPerWallet(Number(limit))
-      setMintFee(formatEther(fee))
+
 
       if (account) {
         const walletMinted = await contract.mintedByWallet(account)
@@ -297,7 +296,7 @@ function App() {
             </div>
 
             <div className="fee"><span>NFT mint price</span><strong>FREE · 0 BNB</strong></div>
-            <div className="fee"><span>Service fee / NFT</span><strong>{mintFee} BNB</strong></div>
+
             <div className="fee"><span>Network</span><strong>BNB Smart Chain Testnet</strong></div>
             <div className="fee"><span>Mint limit</span><strong>{maxPerWallet} NFTs / wallet</strong></div>
 
@@ -327,7 +326,7 @@ function App() {
             </button>
 
             <p className="note">
-              Service fee is sent to the recipient shown above. Network gas is separate and paid by your wallet.
+              Network gas is separate and paid by your wallet.
             </p>
           </div>
         </section>

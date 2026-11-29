@@ -32,3 +32,6 @@ dist-ssr
 !**/.env.example
 *.pem
 *.key
+# Local backup files
+*.bak
+**/backups/
