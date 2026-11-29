@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to Mint an NFT: A Step-by-Step Guide for Beginners</title><meta name="description" content="Learn the NFT minting process, wallet connection, network checks, gas fees, transaction confirmation and how to verify your new NFT."><meta name="robots" content="index,follow"><link rel="canonical" href="https://void-pass.vercel.app/learn/how-to-mint-an-nft.html"><meta property="og:type" content="article"><meta property="og:title" content="How to Mint an NFT: A Step-by-Step Guide for Beginners"><meta property="og:description" content="Learn the NFT minting process, wallet connection, network checks, gas fees, transaction confirmation and how to verify your new NFT."><meta property="og:url" content="https://void-pass.vercel.app/learn/how-to-mint-an-nft.html"><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#090910;color:#eeeef5;font:16px/1.75 Inter,system-ui,Arial,sans-serif}
+a{color:#b9a4ff}a:hover{color:#fff}
+header,main,footer{width:min(900px,calc(100% - 40px));margin:auto}
+header{padding:28px 0;border-bottom:1px solid #292638}
+header a{font-weight:800;text-decoration:none;color:#fff;letter-spacing:.08em}
+main{padding:48px 0 70px}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.12;letter-spacing:-.04em;margin:12px 0 24px}
+h2{font-size:1.45rem;margin:38px 0 10px;color:#fff}
+p,li{color:#c8c6d2}li{margin:8px 0}
+.eyebrow{color:#a994ff;text-transform:uppercase;letter-spacing:.15em;font-size:.78rem;font-weight:700}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+footer{border-top:1px solid #292638;padding:25px 0 40px;color:#aaa;font-size:.9rem}
+.card{display:block;border:1px solid #302b42;border-radius:14px;padding:20px;text-decoration:none;background:#11101a;margin:14px 0}
+.card h2{margin:0 0 8px}.card p{margin:0}
+</style></head><body><header><a href="https://void-pass.vercel.app/">VOIDPASS</a><nav><a href="https://void-pass.vercel.app/">Home</a><a href="https://void-pass.vercel.app/#mint">Mint</a><a href="https://void-pass.vercel.app/learn/">Learning Center</a><a href="https://void-pass.vercel.app/privacy-policy.html">Privacy</a></nav></header><main><div class="eyebrow">VOIDPass Learning Center</div><h1>How to Mint an NFT: Step by Step</h1><p>Learn the NFT minting process, wallet connection, network checks, gas fees, transaction confirmation and how to verify your new NFT.</p><article>
+<p>Minting an NFT means creating a token through a smart contract and recording it on a blockchain. The exact process differs by collection, but most public mint pages follow a similar sequence. Take time to verify the project and transaction before approving anything.</p>
+<h2>Step 1: Research the collection</h2>
+<p>Visit the project's official website and read its collection details, supply, mint rules, price, wallet limits, and terms. Confirm the official contract address from a trusted project source. Be cautious of unsolicited links and promises of guaranteed profit.</p>
+<h2>Step 2: Prepare a compatible wallet</h2>
+<p>Install a reputable wallet from its official source and create or import an account securely. Keep your recovery phrase offline and private. Make sure the wallet has enough native currency to pay network gas, even if the NFT mint price is zero.</p>
+<h2>Step 3: Select the correct network</h2>
+<p>Check the network requested by the project. VOIDPass uses BNB Smart Chain mainnet, chain ID 56. If your wallet is connected to another network, switch only after checking the network details.</p>
+<h2>Step 4: Connect and review</h2>
+<p>Use the project's Connect Wallet control. Connecting normally shares your public address with the website; it should not require your recovery phrase. Review the mint quantity, displayed price, and any wallet limit before continuing.</p>
+<h2>Step 5: Review and sign the transaction</h2>
+<p>Your wallet should show a transaction confirmation. Check the destination contract, network, value, and estimated gas. Do not sign if the details differ from what you expected. Once submitted, wait for the transaction to be confirmed.</p>
+<h2>Step 6: Verify ownership</h2>
+<p>After confirmation, open the transaction in a trusted block explorer. Check the success status and token transfer details. Your wallet or NFT marketplace may take additional time to display the item and its image metadata.</p>
+<h2>VOIDPass mint details</h2>
+<p>The VOIDPass collection is deployed on BNB Smart Chain mainnet. The first NFT mint per wallet has no mint price; additional NFTs cost 0.00018 BNB each. Gas is separate, and the contract enforces a maximum of 10 NFTs per wallet and a collection supply of 10,000. Check the live website and contract for the current state before minting.</p>
+<h2>Common problems</h2>
+<p>A transaction may fail because of insufficient gas, a wrong network, a wallet limit, sold-out supply, or a contract rule. Check the explorer receipt before retrying. Do not repeatedly submit transactions while an earlier one is still pending.</p></article><p><a href="https://void-pass.vercel.app/learn/">? Back to Learning Center</a></p></main><footer>VOIDPass educational resources. Digital collectibles involve risks; this content is informational and is not financial, legal, or tax advice. <a href="https://void-pass.vercel.app/">Return to VOIDPass</a></footer></body></html>

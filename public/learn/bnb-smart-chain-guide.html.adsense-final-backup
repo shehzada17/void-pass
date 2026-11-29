@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNB Smart Chain Explained: Wallets, Tokens and Transactions</title><meta name="description" content="A beginner-friendly guide to BNB Smart Chain, network settings, wallet addresses, smart contracts, explorers and transaction confirmations."><meta name="robots" content="index,follow"><link rel="canonical" href="https://void-pass.vercel.app/learn/bnb-smart-chain-guide.html"><meta property="og:type" content="article"><meta property="og:title" content="BNB Smart Chain Explained: Wallets, Tokens and Transactions"><meta property="og:description" content="A beginner-friendly guide to BNB Smart Chain, network settings, wallet addresses, smart contracts, explorers and transaction confirmations."><meta property="og:url" content="https://void-pass.vercel.app/learn/bnb-smart-chain-guide.html"><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#090910;color:#eeeef5;font:16px/1.75 Inter,system-ui,Arial,sans-serif}
+a{color:#b9a4ff}a:hover{color:#fff}
+header,main,footer{width:min(900px,calc(100% - 40px));margin:auto}
+header{padding:28px 0;border-bottom:1px solid #292638}
+header a{font-weight:800;text-decoration:none;color:#fff;letter-spacing:.08em}
+main{padding:48px 0 70px}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.12;letter-spacing:-.04em;margin:12px 0 24px}
+h2{font-size:1.45rem;margin:38px 0 10px;color:#fff}
+p,li{color:#c8c6d2}li{margin:8px 0}
+.eyebrow{color:#a994ff;text-transform:uppercase;letter-spacing:.15em;font-size:.78rem;font-weight:700}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+footer{border-top:1px solid #292638;padding:25px 0 40px;color:#aaa;font-size:.9rem}
+.card{display:block;border:1px solid #302b42;border-radius:14px;padding:20px;text-decoration:none;background:#11101a;margin:14px 0}
+.card h2{margin:0 0 8px}.card p{margin:0}
+</style></head><body><header><a href="https://void-pass.vercel.app/">VOIDPASS</a><nav><a href="https://void-pass.vercel.app/">Home</a><a href="https://void-pass.vercel.app/#mint">Mint</a><a href="https://void-pass.vercel.app/learn/">Learning Center</a><a href="https://void-pass.vercel.app/privacy-policy.html">Privacy</a></nav></header><main><div class="eyebrow">VOIDPass Learning Center</div><h1>A Beginner's Guide to BNB Smart Chain</h1><p>A beginner-friendly guide to BNB Smart Chain, network settings, wallet addresses, smart contracts, explorers and transaction confirmations.</p><article>
+<p>BNB Smart Chain (BSC) is a blockchain network that supports smart contracts and applications. Users can interact with tokens, decentralized applications, and NFT contracts using compatible wallets. Before sending funds or signing a transaction, make sure the wallet is connected to the intended network.</p>
+<h2>Network and chain ID</h2>
+<p>BNB Smart Chain mainnet uses chain ID 56. A wallet's network selection determines which blockchain it communicates with. Seeing the same wallet address on two EVM-compatible networks does not mean the assets or transaction history are shared between those networks.</p>
+<h2>Wallet addresses and private keys</h2>
+<p>A public wallet address is used to receive assets and identify transactions. A private key or recovery phrase controls access to the wallet and must remain secret. Anyone who obtains the recovery phrase may be able to take control of the wallet. Legitimate websites do not need your seed phrase to connect a wallet.</p>
+<h2>Smart contracts</h2>
+<p>A smart contract is software deployed to a blockchain. It can define rules for token transfers, NFT minting, ownership, and other operations. Interacting with a contract usually requires a transaction that the wallet asks you to review and sign. Check the contract address and transaction details rather than relying only on a website's appearance.</p>
+<h2>Transaction status</h2>
+<p>A submitted transaction may first appear as pending. A block explorer can show whether it was included in a block and whether execution succeeded. A successful transaction receipt is different from simply seeing a wallet prompt or a transaction hash. If a transaction fails, the network may still charge gas for processing it.</p>
+<h2>Using a block explorer</h2>
+<p>A block explorer lets you inspect public blockchain data. You can search a wallet address, contract address, or transaction hash to view transfers, token events, block details, and transaction status. Public visibility does not reveal a wallet owner's real-world identity by itself.</p>
+<h2>Network safety checklist</h2>
+<ul><li>Confirm the network name and chain ID before signing.</li><li>Verify token and contract addresses from trusted sources.</li><li>Never paste a recovery phrase into a website.</li><li>Read wallet permission and signature requests.</li><li>Keep enough native network currency for transaction gas.</li></ul>
+<p>VOIDPass is deployed on BNB Smart Chain mainnet. Always verify the contract address displayed on the official VOIDPass website before interacting with it.</p></article><p><a href="https://void-pass.vercel.app/learn/">? Back to Learning Center</a></p></main><footer>VOIDPass educational resources. Digital collectibles involve risks; this content is informational and is not financial, legal, or tax advice. <a href="https://void-pass.vercel.app/">Return to VOIDPass</a></footer></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNB Smart Chain Gas Fees Explained for NFT Users</title><meta name="description" content="Understand blockchain gas, gas limits, network fees, failed transactions and why a free NFT mint may still require BNB."><meta name="robots" content="index,follow"><link rel="canonical" href="https://void-pass.vercel.app/learn/bnb-gas-fees-explained.html"><meta property="og:type" content="article"><meta property="og:title" content="BNB Smart Chain Gas Fees Explained for NFT Users"><meta property="og:description" content="Understand blockchain gas, gas limits, network fees, failed transactions and why a free NFT mint may still require BNB."><meta property="og:url" content="https://void-pass.vercel.app/learn/bnb-gas-fees-explained.html"><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#090910;color:#eeeef5;font:16px/1.75 Inter,system-ui,Arial,sans-serif}
+a{color:#b9a4ff}a:hover{color:#fff}
+header,main,footer{width:min(900px,calc(100% - 40px));margin:auto}
+header{padding:28px 0;border-bottom:1px solid #292638}
+header a{font-weight:800;text-decoration:none;color:#fff;letter-spacing:.08em}
+main{padding:48px 0 70px}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.12;letter-spacing:-.04em;margin:12px 0 24px}
+h2{font-size:1.45rem;margin:38px 0 10px;color:#fff}
+p,li{color:#c8c6d2}li{margin:8px 0}
+.eyebrow{color:#a994ff;text-transform:uppercase;letter-spacing:.15em;font-size:.78rem;font-weight:700}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+footer{border-top:1px solid #292638;padding:25px 0 40px;color:#aaa;font-size:.9rem}
+.card{display:block;border:1px solid #302b42;border-radius:14px;padding:20px;text-decoration:none;background:#11101a;margin:14px 0}
+.card h2{margin:0 0 8px}.card p{margin:0}
+</style></head><body><header><a href="https://void-pass.vercel.app/">VOIDPASS</a><nav><a href="https://void-pass.vercel.app/">Home</a><a href="https://void-pass.vercel.app/#mint">Mint</a><a href="https://void-pass.vercel.app/learn/">Learning Center</a><a href="https://void-pass.vercel.app/privacy-policy.html">Privacy</a></nav></header><main><div class="eyebrow">VOIDPass Learning Center</div><h1>Understanding BNB Smart Chain Gas Fees</h1><p>Understand blockchain gas, gas limits, network fees, failed transactions and why a free NFT mint may still require BNB.</p><article>
+<p>Gas is the computational work required to process an operation on a blockchain. On BNB Smart Chain, users generally pay transaction fees in BNB. A fee is paid to process the transaction, not necessarily to purchase the token or NFT involved.</p>
+<h2>Mint price versus network gas</h2>
+<p>An NFT mint can have a zero mint price and still require gas. The mint price is set by the collection's contract rules. Gas is the network fee for executing the contract. These are separate costs, so a website describing a mint as free should explain whether network fees still apply.</p>
+<h2>How gas is calculated</h2>
+<p>In general, the transaction fee is based on the gas used multiplied by the effective gas price. More complex contract operations may use more gas than simple transfers. Wallets estimate the fee before submission, but the final amount depends on execution and network conditions.</p>
+<h2>Gas limit and gas price</h2>
+<p>The gas limit is the maximum amount of gas the transaction is allowed to consume. The gas price determines the cost per unit of gas. A wallet may provide an estimate and allow fee settings, but changing them without understanding the effect can cause a transaction to remain pending or fail.</p>
+<h2>Why can a transaction fail and still cost gas?</h2>
+<p>A transaction can be included in a block but revert during smart-contract execution. The network still performed work to process it, so gas may be charged even though the intended action did not complete. Review the explorer receipt and failure reason before trying again.</p>
+<h2>Practical ways to avoid surprises</h2>
+<ul><li>Keep a small BNB balance for network fees.</li><li>Read the wallet's total estimated fee before confirming.</li><li>Check whether the contract charges a separate mint price.</li><li>Avoid repeatedly submitting the same pending transaction.</li><li>Use a block explorer to confirm the final result.</li></ul>
+<h2>VOIDPass mint fee information</h2>
+<p>VOIDPass provides the first NFT mint per wallet without a mint price. Additional NFTs are charged at 0.00018 BNB each, subject to the contract's wallet limit and remaining supply. Network gas is separate and is paid by the wallet for each transaction. Always check the current amount shown by the website and wallet before signing.</p>
+<p>This information is educational and is not a guarantee of future network fees. Gas costs vary with transaction complexity and network conditions.</p></article><p><a href="https://void-pass.vercel.app/learn/">? Back to Learning Center</a></p></main><footer>VOIDPass educational resources. Digital collectibles involve risks; this content is informational and is not financial, legal, or tax advice. <a href="https://void-pass.vercel.app/">Return to VOIDPass</a></footer></body></html>

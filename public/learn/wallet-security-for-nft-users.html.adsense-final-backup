@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crypto Wallet Security: A Safety Guide for NFT Collectors</title><meta name="description" content="Protect your wallet while minting NFTs. Learn about recovery phrases, malicious signatures, approvals, fake sites and transaction checks."><meta name="robots" content="index,follow"><link rel="canonical" href="https://void-pass.vercel.app/learn/wallet-security-for-nft-users.html"><meta property="og:type" content="article"><meta property="og:title" content="Crypto Wallet Security: A Safety Guide for NFT Collectors"><meta property="og:description" content="Protect your wallet while minting NFTs. Learn about recovery phrases, malicious signatures, approvals, fake sites and transaction checks."><meta property="og:url" content="https://void-pass.vercel.app/learn/wallet-security-for-nft-users.html"><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#090910;color:#eeeef5;font:16px/1.75 Inter,system-ui,Arial,sans-serif}
+a{color:#b9a4ff}a:hover{color:#fff}
+header,main,footer{width:min(900px,calc(100% - 40px));margin:auto}
+header{padding:28px 0;border-bottom:1px solid #292638}
+header a{font-weight:800;text-decoration:none;color:#fff;letter-spacing:.08em}
+main{padding:48px 0 70px}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.12;letter-spacing:-.04em;margin:12px 0 24px}
+h2{font-size:1.45rem;margin:38px 0 10px;color:#fff}
+p,li{color:#c8c6d2}li{margin:8px 0}
+.eyebrow{color:#a994ff;text-transform:uppercase;letter-spacing:.15em;font-size:.78rem;font-weight:700}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+footer{border-top:1px solid #292638;padding:25px 0 40px;color:#aaa;font-size:.9rem}
+.card{display:block;border:1px solid #302b42;border-radius:14px;padding:20px;text-decoration:none;background:#11101a;margin:14px 0}
+.card h2{margin:0 0 8px}.card p{margin:0}
+</style></head><body><header><a href="https://void-pass.vercel.app/">VOIDPASS</a><nav><a href="https://void-pass.vercel.app/">Home</a><a href="https://void-pass.vercel.app/#mint">Mint</a><a href="https://void-pass.vercel.app/learn/">Learning Center</a><a href="https://void-pass.vercel.app/privacy-policy.html">Privacy</a></nav></header><main><div class="eyebrow">VOIDPass Learning Center</div><h1>Wallet Security for NFT Collectors</h1><p>Protect your wallet while minting NFTs. Learn about recovery phrases, malicious signatures, approvals, fake sites and transaction checks.</p><article>
+<p>A crypto wallet lets you manage blockchain accounts and approve transactions. Your wallet is only as safe as the way you protect its recovery phrase, private keys, devices, and signing decisions. A genuine NFT mint should never require you to disclose your recovery phrase.</p>
+<h2>Protect your recovery phrase</h2>
+<p>Write your recovery phrase down and store it securely offline. Do not send it by email, chat, social media, or a website form. Do not enter it into a support page or share it with someone claiming to help you mint an NFT. Anyone with the phrase may gain control of the wallet.</p>
+<h2>Check the website address</h2>
+<p>Scammers often create lookalike domains, copied social profiles, and fake mint pages. Use a bookmark or a trusted official announcement to reach a project website. Check the domain spelling before connecting your wallet. A padlock icon only indicates an encrypted connection; it does not prove a website is legitimate.</p>
+<h2>Read every wallet request</h2>
+<p>Connecting a wallet is not the same as signing a transaction. A connection usually lets a site see a public address. A signature or transaction may authorize an action. Read the wallet prompt, network, destination contract, token amount, and requested permissions. Reject requests you do not understand.</p>
+<h2>Be careful with token approvals</h2>
+<p>Some applications ask for permission to move tokens on your behalf. Review the token, spender address, and allowance amount. Avoid unlimited approvals unless you understand why they are needed. Revoke permissions you no longer need using a trusted wallet or blockchain tool.</p>
+<h2>Use a separate wallet when appropriate</h2>
+<p>Some collectors keep a dedicated wallet for experimental applications and hold valuable assets in a separate wallet with stricter use. This can reduce exposure, but it does not replace careful signing or secure recovery phrase storage.</p>
+<h2>What to do if something seems wrong</h2>
+<ul><li>Stop interacting with the suspicious website.</li><li>Do not approve another transaction to ?fix? the issue.</li><li>Check recent activity using a trusted block explorer.</li><li>From a clean device, move remaining assets to a secure wallet if the key may be compromised.</li><li>Never trust unsolicited messages offering recovery services.</li></ul>
+<p>VOIDPass will never ask visitors to send a seed phrase or private key. Only approve wallet actions that you have reviewed and intentionally initiated.</p></article><p><a href="https://void-pass.vercel.app/learn/">? Back to Learning Center</a></p></main><footer>VOIDPass educational resources. Digital collectibles involve risks; this content is informational and is not financial, legal, or tax advice. <a href="https://void-pass.vercel.app/">Return to VOIDPass</a></footer></body></html>

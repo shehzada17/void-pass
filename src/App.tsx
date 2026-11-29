@@ -401,7 +401,7 @@ function App() {
 
       <section id="learning-center" style={{ padding: "72px 24px", maxWidth: "1100px", margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: "28px" }}>
-          <p style={{ letterSpacing: "0.18em", textTransform: "uppercase" }}>Learn ? Explore ? Stay Safe</p>
+          <p style={{ letterSpacing: "0.18em", textTransform: "uppercase" }}>Learn | Explore | Stay safe</p>
           <h2>VOIDPass Learning Center</h2>
           <p>Practical guides to NFTs, BNB Smart Chain, gas fees, wallet security and minting.</p>
         </div>
@@ -412,7 +412,7 @@ function App() {
           <a href="/learn/wallet-security-for-nft-users.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>Wallet Security for NFT Collectors</h3><p>Protect your wallet while minting NFTs. Learn about recovery phrases, malicious signatures, approvals, fake sites and transaction checks.</p><span>Read guide ?</span></a>
           <a href="/learn/how-to-mint-an-nft.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>How to Mint an NFT: Step by Step</h3><p>Learn the NFT minting process, wallet connection, network checks, gas fees, transaction confirmation and how to verify your new NFT.</p><span>Read guide ?</span></a>
         </div>
-        <p style={{ textAlign: "center", marginTop: "24px" }}><a href="/learn/">Explore all educational guides</a> ? <a href="/privacy-policy.html">Full Privacy Policy</a></p>
+        <p style={{ textAlign: "center", marginTop: "24px" }}><a href="/learn/">Explore all educational guides</a> ? <a href="/privacy-policy.html">Full Privacy Policy</a> | <a href="/terms.html">Terms of Use</a></p>
       </section>
 <footer>
           <div className="brand">✦ VOID<span>PASS</span></div>
