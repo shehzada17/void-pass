@@ -392,10 +392,27 @@ function App() {
           <p>VOIDPass is a digital collectible project, not an investment product or financial advice. Blockchain transactions may be irreversible and require network gas fees. Check transaction details before approval.</p>
         </section>
 
+
+        <section className="about" id="contact">
+          <div><small>GET IN TOUCH</small><h2>Contact VOIDPass.</h2></div>
+          <p>Have a question about the VOIDPass collection, minting process or website? Contact us by email at <a href="mailto:israrbig121@gmail.com">israrbig121@gmail.com</a>. We welcome genuine questions and feedback.</p>
+        </section>
+
 <footer>
           <div className="brand">✦ VOID<span>PASS</span></div>
           <p>© 2026 VOID PASS · BUILT ON BNB CHAIN</p>
-        </footer>
+        
+          <div className="nav-links">
+            <a href="#about">About</a>
+            <a href="#guide">NFT Guide</a>
+            <a href="#how-to-mint">How to Mint</a>
+            <a href="#gas-fees">Gas Fees</a>
+            <a href="#faq">FAQ</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#terms">Terms</a>
+            <a href="#contact">Contact</a>
+          </div>
+</footer>
       </main>
     </div>
   )
