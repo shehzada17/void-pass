@@ -230,6 +230,8 @@ function App() {
           <a href="#home">Home</a>
           <a href="#collection">Collection</a>
           <a href="#mint">Mint</a><a href="#prompt">Prompt</a>
+          <a href="#guide">NFT Guide</a>
+          <a href="#faq">FAQ</a>
         </div>
         <button className="wallet-btn" onClick={connectWallet}>
           {wallet
@@ -360,7 +362,37 @@ function App() {
           <p>Void Pass is a digital collectible for the next generation of on-chain explorers. Each pass lives on BNB Smart Chain.</p>
         </section>
 
-        <footer>
+        
+        <section className="about" id="guide">
+          <div><small>LEARN ABOUT NFTS</small><h2>NFTs, made simple.</h2></div>
+          <p>An NFT is a unique digital token recorded on a blockchain. VOIDPass tokens are digital collectibles on BNB Smart Chain.</p>
+        </section>
+        <section className="about" id="how-to-mint">
+          <div><small>HOW TO MINT</small><h2>Claim your VOIDPass.</h2></div>
+          <p>Connect your wallet to BNB Smart Chain, open Mint and review the transaction. The first NFT per wallet has no mint fee. Each additional NFT costs 0.00018 BNB. Network gas fees are separate.</p>
+        </section>
+        <section className="about" id="gas-fees">
+          <div><small>UNDERSTANDING GAS</small><h2>What are BNB gas fees?</h2></div>
+          <p>Gas is the network fee paid to process blockchain transactions. It is separate from the mint price and may change with network conditions. Always review the final amount in your wallet.</p>
+        </section>
+        <section className="about" id="faq">
+          <div><small>FREQUENTLY ASKED QUESTIONS</small><h2>VOIDPass FAQ.</h2></div>
+          <p><strong>Is the first NFT free?</strong><br/>Yes, the first NFT per wallet has no mint fee. Gas is still required.</p>
+          <p><strong>What do additional NFTs cost?</strong><br/>Each additional NFT costs 0.00018 BNB plus gas.</p>
+          <p><strong>Which blockchain is used?</strong><br/>BNB Smart Chain mainnet.</p>
+          <p><strong>Can I use an AI agent?</strong><br/>Yes. See the Prompt section and review transactions yourself.</p>
+          <p><strong>Are blockchain transactions reversible?</strong><br/>Transactions are generally irreversible. Check details before approval.</p>
+        </section>
+        <section className="about" id="privacy">
+          <div><small>PRIVACY POLICY</small><h2>Your privacy matters.</h2></div>
+          <p>VOIDPass uses Vercel Analytics to understand general website traffic and page usage. Wallet addresses and transaction details may be publicly visible on BNB Smart Chain. Never share your seed phrase or private keys.</p>
+        </section>
+        <section className="about" id="terms">
+          <div><small>TERMS OF USE</small><h2>Use VOIDPass responsibly.</h2></div>
+          <p>VOIDPass is a digital collectible project, not an investment product or financial advice. Blockchain transactions may be irreversible and require network gas fees. Check transaction details before approval.</p>
+        </section>
+
+<footer>
           <div className="brand">✦ VOID<span>PASS</span></div>
           <p>© 2026 VOID PASS · BUILT ON BNB CHAIN</p>
         </footer>
