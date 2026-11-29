@@ -398,6 +398,22 @@ function App() {
           <p>Have a question about the VOIDPass collection, minting process or website? Contact us by email at <a href="mailto:israrbig121@gmail.com">israrbig121@gmail.com</a>. We welcome genuine questions and feedback.</p>
         </section>
 
+
+      <section id="learning-center" style={{ padding: "72px 24px", maxWidth: "1100px", margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: "28px" }}>
+          <p style={{ letterSpacing: "0.18em", textTransform: "uppercase" }}>Learn ? Explore ? Stay Safe</p>
+          <h2>VOIDPass Learning Center</h2>
+          <p>Practical guides to NFTs, BNB Smart Chain, gas fees, wallet security and minting.</p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "16px" }}>
+          <a href="/learn/what-is-an-nft.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>What Is an NFT?</h3><p>Learn what NFTs are, how blockchain ownership works, what metadata means, and what to check before buying or minting an NFT.</p><span>Read guide ?</span></a>
+          <a href="/learn/bnb-smart-chain-guide.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>A Beginner's Guide to BNB Smart Chain</h3><p>A beginner-friendly guide to BNB Smart Chain, network settings, wallet addresses, smart contracts, explorers and transaction confirmations.</p><span>Read guide ?</span></a>
+          <a href="/learn/bnb-gas-fees-explained.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>Understanding BNB Smart Chain Gas Fees</h3><p>Understand blockchain gas, gas limits, network fees, failed transactions and why a free NFT mint may still require BNB.</p><span>Read guide ?</span></a>
+          <a href="/learn/wallet-security-for-nft-users.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>Wallet Security for NFT Collectors</h3><p>Protect your wallet while minting NFTs. Learn about recovery phrases, malicious signatures, approvals, fake sites and transaction checks.</p><span>Read guide ?</span></a>
+          <a href="/learn/how-to-mint-an-nft.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>How to Mint an NFT: Step by Step</h3><p>Learn the NFT minting process, wallet connection, network checks, gas fees, transaction confirmation and how to verify your new NFT.</p><span>Read guide ?</span></a>
+        </div>
+        <p style={{ textAlign: "center", marginTop: "24px" }}><a href="/learn/">Explore all educational guides</a> ? <a href="/privacy-policy.html">Full Privacy Policy</a></p>
+      </section>
 <footer>
           <div className="brand">✦ VOID<span>PASS</span></div>
           <p>© 2026 VOID PASS · BUILT ON BNB CHAIN</p>

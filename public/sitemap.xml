@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://void-pass.vercel.app/</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
+  <url><loc>https://void-pass.vercel.app/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://void-pass.vercel.app/learn/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://void-pass.vercel.app/privacy-policy.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://void-pass.vercel.app/learn/what-is-an-nft.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://void-pass.vercel.app/learn/bnb-smart-chain-guide.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://void-pass.vercel.app/learn/bnb-gas-fees-explained.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://void-pass.vercel.app/learn/wallet-security-for-nft-users.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://void-pass.vercel.app/learn/how-to-mint-an-nft.html</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
