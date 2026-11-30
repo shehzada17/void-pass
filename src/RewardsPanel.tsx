@@ -28,6 +28,7 @@ export default function RewardsPanel({ wallet, onConnect }: Props) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [tokenCopied, setTokenCopied] = useState(false)
 
   async function refresh() {
     if (!wallet) {
@@ -191,7 +192,8 @@ export default function RewardsPanel({ wallet, onConnect }: Props) {
   async function copyTokenAddress() {
     try {
       await navigator.clipboard.writeText(VOID_TOKEN_ADDRESS);
-      setMessage('VOID Token contract address copied!');
+      setTokenCopied(true);
+      window.setTimeout(() => setTokenCopied(false), 2000);
       setError('');
     } catch {
       setError('Copy failed. Please copy the address manually.');
@@ -211,10 +213,10 @@ export default function RewardsPanel({ wallet, onConnect }: Props) {
         </div>
 
         <div style={{ margin: '24px 0', padding: '18px', background: '#17151f', border: '1px solid #383344', borderRadius: '12px' }}>
-          <small style={{ display: 'block', color: '#a78bff', marginBottom: '10px' }}>OFFICIAL VOID TOKEN CONTRACT ? BNB SMART CHAIN</small>
+          <small style={{ display: 'block', color: '#a78bff', marginBottom: '10px' }}>OFFICIAL VOID TOKEN CONTRACT | BNB SMART CHAIN</small>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
             <code style={{ color: '#ffffff', overflowWrap: 'anywhere' }}>{VOID_TOKEN_ADDRESS}</code>
-            <button type="button" className="void-refresh-btn" onClick={copyTokenAddress}>COPY ADDRESS</button>
+            <button type="button" className="void-refresh-btn" onClick={copyTokenAddress}>{tokenCopied ? "COPIED ?" : "COPY ADDRESS"}</button>
           </div>
           <small style={{ display: 'block', color: '#9997a8', marginTop: '10px' }}>Use this address to import VOID Token manually into your wallet. Verify the network is BNB Smart Chain Mainnet.</small>
         </div>
