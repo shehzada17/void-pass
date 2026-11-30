@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { BrowserProvider, JsonRpcProvider, Contract } from 'ethers'
 import './App.css'
 import { CONTRACT_ADDRESS, CONTRACT_ABI } from './contract'
+import RewardsPanel from './RewardsPanel'
 
 declare global {
   interface Window {
@@ -337,6 +338,8 @@ function App() {
             </p>
           </div>
         </section>
+
+        <RewardsPanel wallet={wallet} onConnect={connectWallet} />
 
         <section className="agent-mint" id="agent-mint">
           <div className="agent-mint-heading" id="prompt">
