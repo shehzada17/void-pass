@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useState } from 'react'
 import { BrowserProvider, JsonRpcProvider, Contract } from 'ethers'
 import './App.css'
@@ -427,6 +427,7 @@ function App() {
             <a href="#privacy">Privacy</a>
             <a href="#terms">Terms</a>
             <a href="#contact">Contact</a>
+            <a href="https://x.com/voidpassnft" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           </div>
 </footer>
       </main>
