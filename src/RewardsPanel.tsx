@@ -23,12 +23,30 @@ type Props = {
 export default function RewardsPanel({ wallet, onConnect }: Props) {
   const [entitlement, setEntitlement] = useState('0')
   const [claimed, setClaimed] = useState('0')
+  const [totalClaimed, setTotalClaimed] = useState('0')
   const [balance, setBalance] = useState('0')
   const [mintCount, setMintCount] = useState(0)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [tokenCopied, setTokenCopied] = useState(false)
+
+  async function refreshPoolProgress() {
+    try {
+      const provider = new JsonRpcProvider(RPC_URL)
+      const rewards = new Contract(VOID_REWARDS_ADDRESS, VOID_REWARDS_ABI, provider)
+      const value = await rewards.totalClaimed()
+      setTotalClaimed(formatEther(value))
+    } catch {
+      // Keep the last successfully loaded global claimed value.
+    }
+  }
+
+  useEffect(() => {
+    refreshPoolProgress()
+    const interval = setInterval(refreshPoolProgress, 30000)
+    return () => clearInterval(interval)
+  }, [])
 
   async function refresh() {
     if (!wallet) {
@@ -82,6 +100,10 @@ export default function RewardsPanel({ wallet, onConnect }: Props) {
     setError('')
     refresh()
   }, [wallet])
+
+  useEffect(() => {
+    refreshPoolProgress()
+  }, [message])
 
   const claimable = Math.max(
     0,
@@ -169,6 +191,7 @@ export default function RewardsPanel({ wallet, onConnect }: Props) {
       setMessage('Transaction submitted. Waiting for confirmation...')
 
       await tx.wait()
+      await refreshPoolProgress()
 
       setMessage('VOID rewards claimed successfully!')
 
@@ -219,6 +242,17 @@ export default function RewardsPanel({ wallet, onConnect }: Props) {
             <button type="button" className="void-refresh-btn" onClick={copyTokenAddress}>{tokenCopied ? "COPIED ?" : "COPY ADDRESS"}</button>
           </div>
           <small style={{ display: 'block', color: '#9997a8', marginTop: '10px' }}>Use this address to import VOID Token manually into your wallet. Verify the network is BNB Smart Chain Mainnet.</small>
+        </div>
+
+        {/* VOID GLOBAL POOL PROGRESS */}
+        <div style={{ margin: "0 0 24px" }}>
+          <div className="progress-text">
+            <span>VOID rewards progress</span>
+            <span>{Number(totalClaimed).toLocaleString()} / 50,000,000 claimed</span>
+          </div>
+          <div className="progress">
+            <div style={{ width: `${Math.min(100, (Number(totalClaimed) / 50000000) * 100)}%` }}></div>
+          </div>
         </div>
 
         <div className="void-rewards-grid">
