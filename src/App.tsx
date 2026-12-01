@@ -33,7 +33,36 @@ function App() {
   const remaining = Math.max(0, maxPerWallet - mintedCount)
 
   const [promptCopied, setPromptCopied] = useState(false)
+  const [freePromptCopied, setFreePromptCopied] = useState(false)
   const agentPrompt = "I want to mint VOIDPass NFT using MY OWN Binance Agentic Wallet on BNB Smart Chain Mainnet.\n\nOFFICIAL PROJECT DETAILS\nCollection: VOID PASS\nNetwork: BNB Smart Chain Mainnet\nChain ID: 56\nRPC: https://bsc-dataseed.bnbchain.org\nExplorer: https://bscscan.com\nContract: 0xa4A7b50a04a288c52C41dB2f93c56e69f04F8775\nContract name: VOIDPass\nToken symbol: VOID\nMint function: mint(uint256 quantity)\nMaximum supply: 10,000\nMaximum per wallet: 10 NFTs\n\nMINT PRICING\n- The first NFT for each wallet is free: 0 BNB mint fee. Network gas is still required.\n- After the first NFT, each additional NFT costs 0.00018 BNB.\n- If the wallet has never minted and requests multiple NFTs, the first is free and the remaining NFTs cost 0.00018 BNB each.\n- If the wallet has already minted, every additional NFT costs 0.00018 BNB each.\n- Never assume eligibility. Read the actual on-chain wallet mint count and contract state before calculating the fee.\n- Never exceed the wallet limit or collection supply.\n\nREQUIRED OFFICIAL WALLET SETUP\n1. Read the official Binance Agentic Wallet skill instructions before doing anything:\n   https://github.com/binance/binance-skills-hub\n2. If the skill is not installed, follow the official installation instructions for:\n   binance/binance-skills-hub/skills/binance-web3/binance-agentic-wallet\n3. Check the installed skill and CLI versions using the documented commands.\n4. Check wallet connection and obtain the user's own BSC address using the official CLI.\n5. Confirm the wallet is on BNB Smart Chain Mainnet, Chain ID 56.\n6. Never use a website owner's wallet or any hardcoded wallet address as the recipient. The connected user's own wallet must receive the NFT.\n\nMANDATORY PRE-MINT CHECKS\n1. Read the official skill documentation and relevant CLI help. Use only documented, current command syntax.\n2. Verify the contract address, chain ID, mint function and wallet address.\n3. Read the contract state: total supply, wallet minted count, remaining wallet allowance and mint fee.\n4. Calculate the exact mint fee for the requested quantity.\n5. Check the wallet's BNB balance and estimate network gas. Show estimated gas and total required BNB.\n6. Build the mint transaction for the exact requested quantity.\n7. Run the official Agentic Wallet transaction preview/simulation.\n8. Inspect simulation results, expected NFT recipient, token changes, warnings, risks, errors, gas information and request expiry.\n9. If simulation fails, data is inconsistent, gas is insufficient, or any risk is unclear, STOP and explain the issue.\n\nUSER APPROVAL IS REQUIRED\n- Before execution, clearly show the wallet address, network, contract, NFT quantity, mint fee, estimated gas and preview result.\n- Ask the user for explicit approval for this exact transaction.\n- Do not execute until the user explicitly approves.\n- Approval for one transaction does not authorize future transactions.\n- Never treat a preview, a connected wallet, or a CLI setting as user approval.\n- Execute only the exact previewed request after approval. Do not alter its recipient, quantity, value or calldata.\n\nAFTER EXECUTION\n1. Report the transaction hash and explorer link.\n2. Distinguish BROADCASTED/PENDING from CONFIRMED/SUCCESS.\n3. Wait for the transaction receipt and verify successful execution.\n4. Verify the NFT ownership on-chain for the user's wallet.\n5. Report the actual token ID if available and the final gas fee.\n6. If the transaction fails or remains pending, explain the actual status. Never claim the NFT was minted without confirmation.\n\nSECURITY RULES\n- Never ask for, display, store or transmit seed phrases, private keys, passwords, pairing codes, QR codes, API tokens or authentication secrets.\n- Never bypass wallet security, transaction preview, risk checks or user confirmation.\n- Never execute unrelated transfers, approvals, token swaps or contract calls.\n- Do not claim the website directly connects to a local CLI unless that capability is actually supported.\n- If wallet tools, signing or the required network are unsupported, stop and explain the limitation.\n- Use the official Binance Agentic Wallet skill and its documented CLI syntax. Do not invent commands or flags.\n\nMy request: Help me safely mint the requested number of VOIDPass NFTs to my own Binance Agentic Wallet. Start with read-only checks and ask for explicit approval before any transaction execution."
+
+  const freeAgentPrompt = `Mint exactly ONE free VOIDPass NFT using my own connected Binance Agentic Wallet.
+
+NETWORK: BNB Smart Chain Mainnet, Chain ID 56
+CONTRACT: 0xa4A7b50a04a288c52C41dB2f93c56e69f04F8775
+FUNCTION: mint(uint256 quantity)
+QUANTITY: 1
+
+CHECK BEFORE MINTING:
+1. Verify my connected wallet and chain ID 56.
+2. Read the contract supply and my wallet's minted count.
+3. Confirm my wallet has minted zero NFTs.
+4. Confirm exactly one NFT costs 0 BNB mint fee.
+5. Check sufficient BNB for network gas.
+6. Preview or simulate the exact mint(1) transaction.
+
+FREE NFT ONLY:
+If all checks pass, mint exactly one NFT with zero BNB mint payment.
+Never pay 0.00018 BNB or any other mint fee.
+Never switch to a paid mint or use another wallet.
+
+STOP WITHOUT TRANSACTION if I have already minted, free eligibility is unavailable, the fee is not zero, supply or wallet limit is reached, gas is insufficient, or any check fails.
+
+Use normal wallet signing and authorization. Never bypass wallet security or request my private key or recovery phrase.
+
+After minting, wait for confirmation and verify the transaction receipt and wallet ownership. Report the transaction hash. Never claim success without on-chain confirmation.
+
+STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
 
   async function getContract(readOnly = false) {
     const provider = readOnly
@@ -368,21 +397,46 @@ function App() {
         <section className="agent-mint" id="agent-mint">
           <div className="agent-mint-heading" id="prompt">
             <small>AI-POWERED NFT MINTING</small>
-            <h2>Mint with Binance Agentic Wallet.</h2>
-            <p>Copy this prompt and give it to your AI agent to help mint your VOID PASS NFT.</p>
+            <h2>Choose your minting prompt.</h2>
+            <p>Choose FREE NFT ONLY or use the general prompt for regular minting.</p>
           </div>
-          <textarea className="agent-prompt" value={agentPrompt} readOnly rows={12} />
-          <button className="agent-copy-btn" onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(agentPrompt)
-              setPromptCopied(true)
-            } catch {
-              setWalletError('Clipboard access failed. Select and copy the prompt manually.')
-            }
-          }}>
-            {promptCopied ? '✓ PROMPT COPIED' : 'COPY AI MINT PROMPT ↗'}
-          </button>
-          <p className="note">Review every transaction and approve it in your wallet. Never share your recovery phrase or private key.</p>
+          <div className="agent-prompt-grid">
+            <div className="agent-prompt-card">
+              <small className="agent-prompt-label">FREE MINT ONLY</small>
+              <h3>Claim your first free NFT</h3>
+              <p className="agent-prompt-description">Checks eligibility first. Stops if the free mint is unavailable. Never pays a mint fee.</p>
+              <textarea className="agent-prompt" value={freeAgentPrompt} readOnly rows={12} />
+              <button className="agent-copy-btn" onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(freeAgentPrompt);
+                  setFreePromptCopied(true);
+                  setTimeout(() => setFreePromptCopied(false), 2000);
+                } catch {
+                  setWalletError('Clipboard access failed. Select and copy the free prompt manually.');
+                }
+              }}>
+                {freePromptCopied ? 'FREE PROMPT COPIED' : 'COPY FREE NFT PROMPT'}
+              </button>
+            </div>
+            <div className="agent-prompt-card">
+              <small className="agent-prompt-label">GENERAL MINT</small>
+              <h3>Mint with Binance Agentic Wallet</h3>
+              <p className="agent-prompt-description">Existing full prompt with standard minting checks and approval requirements.</p>
+              <textarea className="agent-prompt" value={agentPrompt} readOnly rows={12} />
+              <button className="agent-copy-btn" onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(agentPrompt);
+                  setPromptCopied(true);
+                  setTimeout(() => setPromptCopied(false), 2000);
+                } catch {
+                  setWalletError('Clipboard access failed. Select and copy the general prompt manually.');
+                }
+              }}>
+                {promptCopied ? 'PROMPT COPIED' : 'COPY GENERAL PROMPT'}
+              </button>
+            </div>
+          </div>
+          <p className="note">Review wallet transaction details and complete the wallet's required signing authorization. Never share your recovery phrase or private key.</p>
         </section>
         <section className="about" id="about">
           <div><small>ABOUT THE COLLECTION</small><h2>One chain.<br/>10,000 identities.</h2></div>

@@ -661,3 +661,57 @@ footer {
 .hero h1 span .hero-and { background: none !important; background-image: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
 
 .hero h1 span.hero-and { background: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+/* VOIDPass AI prompt cards */
+.agent-mint {
+  max-width: 1100px;
+}
+
+.agent-prompt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.agent-prompt-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #39334c;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1b1928, #111019);
+}
+
+.agent-prompt-label {
+  color: #a58aff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.agent-prompt-card h3 {
+  font-family: Syne, sans-serif;
+  font-size: 19px;
+  margin: 12px 0 8px;
+}
+
+.agent-prompt-description {
+  color: #9997a8;
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 40px;
+}
+
+.agent-prompt-card .agent-prompt {
+  min-height: 300px;
+  margin: 16px 0 14px;
+}
+
+.agent-prompt-card .agent-copy-btn {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .agent-prompt-grid {
+    grid-template-columns: 1fr;
+  }
+}
