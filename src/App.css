@@ -655,3 +655,9 @@ footer {
   .reward-guide-row { padding: 10px 8px; font-size: 10px; }
   .reward-guide-row strong { font-size: 11px; }
 }
+
+.hero h1 .hero-and { color: #fff; background: none; -webkit-text-fill-color: #fff; }
+
+.hero h1 span .hero-and { background: none !important; background-image: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+.hero h1 span.hero-and { background: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }

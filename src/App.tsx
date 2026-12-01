@@ -262,7 +262,7 @@ function App() {
         <section className="hero">
           <div className="hero-left">
             <div className="eyebrow">BNB CHAIN | DIGITAL COLLECTION</div>
-            <h1>CLAIM YOUR<br/><span>VOID PASS<br/>AND TOKEN</span></h1>
+            <h1>CLAIM YOUR<br/><span>VOID PASS<br/><span className="hero-and">AND</span> TOKEN</span></h1>
             <p className="description">
               A new identity on the blockchain. Mint your exclusive Void Pass NFT.
               No mint price — just a small service fee.
