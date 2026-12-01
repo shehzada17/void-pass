@@ -262,7 +262,7 @@ function App() {
         <section className="hero">
           <div className="hero-left">
             <div className="eyebrow">BNB CHAIN | DIGITAL COLLECTION</div>
-            <h1>CLAIM YOUR<br/><span>VOID PASS</span><br/>AND TOKEN</h1>
+            <h1>CLAIM YOUR<br/><span>VOID PASS<br/>AND TOKEN</span></h1>
             <p className="description">
               A new identity on the blockchain. Mint your exclusive Void Pass NFT.
               No mint price — just a small service fee.
@@ -290,6 +290,7 @@ function App() {
         </section>
 
         <section id="mint" className="mint-section">
+          <div className="mint-layout">
           <div className="mint-card">
             <div className="mint-heading">
               <div><small>THE MINT</small><h2>Claim your pass</h2></div>
@@ -338,6 +339,28 @@ function App() {
               Network gas is separate and paid by your wallet.
             </p>
           </div>
+        
+          <aside className="void-reward-guide">
+            <div className="reward-guide-heading">
+              <small>VOID TOKEN REWARDS</small>
+              <h2>Mint more.<br/><span>Earn more VOID.</span></h2>
+              <p>Rewards increase with your total NFTs minted per wallet.</p>
+            </div>
+            <div className="reward-guide-list">
+              {[
+                [1, "100"], [2, "1,000"], [3, "2,500"], [4, "5,000"],
+                [5, "8,000"], [6, "12,000"], [7, "18,000"], [8, "25,000"],
+                [9, "35,000"], [10, "50,000"]
+              ].map(([n, reward]) => (
+                <div className="reward-guide-row" key={n}>
+                  <span>{n} NFT{n === 1 ? "" : "s"}</span>
+                  <strong>{reward} VOID</strong>
+                </div>
+              ))}
+            </div>
+            <p className="reward-guide-note">Maximum reward: 50,000 VOID at 10 NFTs.</p>
+          </aside>
+        </div>
         </section>
 
         <RewardsPanel wallet={wallet} onConnect={connectWallet} />
