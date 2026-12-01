@@ -203,11 +203,11 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
       const paidQuantity = Math.max(0, quantity - freeQuantity)
       const totalFee = fee * BigInt(paidQuantity)
 
-      setStatus('Confirm the mint transaction in your walletâ€¦')
+      setStatus('Confirm the mint transaction in your wallet…')
 
       const tx = await contract.mint(quantity, { value: totalFee })
 
-      setStatus('Transaction submitted. Waiting for confirmationâ€¦')
+      setStatus('Transaction submitted. Waiting for confirmation…')
       await tx.wait()
 
       setStatus('Mint successful! Your VOID PASS has been minted.')
@@ -255,7 +255,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
   return (
     <div className="app">
       <nav className="navbar">
-        <div className="brand">âœ¦ VOID<span>PASS</span></div>
+        <div className="brand">✦ VOID<span>PASS</span></div>
         <div className="nav-links">
           <a href="#home">Home</a>
           <a href="#collection">Collection</a>
@@ -294,7 +294,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
             <h1>CLAIM YOUR<br/><span>VOID PASS<br/><span className="hero-and">AND</span> TOKEN</span></h1>
             <p className="description">
               A new identity on the blockchain. Mint your exclusive Void Pass NFT.
-              No mint price â€” just a small service fee.
+              No mint price — just a small service fee.
             </p>
             <div className="buttons">
               <a href="#mint" className="primary">MINT</a>
@@ -310,10 +310,10 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
           <div className="hero-right" id="collection">
             <div className="nft-card">
               <div className="card-top"><span>VOID PASS</span><span>001 / 10000</span></div>
-              <div className="orb"><div className="orb-inner">âœ¦</div></div>
+              <div className="orb"><div className="orb-inner">✦</div></div>
               <div className="card-bottom"><small>COLLECTION</small><h2>Genesis Void</h2></div>
             </div>
-            <div className="floating tag1">âœ§ DIGITAL COLLECTIBLE</div>
+            <div className="floating tag1">✧ DIGITAL COLLECTIBLE</div>
             <div className="floating tag2">BNB SMART CHAIN</div>
           </div>
         </section>
@@ -334,7 +334,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
               <div style={{ width: `${maxSupply ? (totalMinted / maxSupply) * 100 : 0}%` }}></div>
             </div>
 
-            <div className="fee"><span>NFT mint price</span><strong>FREE Â· 0 BNB</strong></div>
+            <div className="fee"><span>NFT mint price</span><strong>FREE · 0 BNB</strong></div>
 
             <div className="fee"><span>Network</span><strong>BNB Smart Chain Mainnet</strong></div>
             <div className="fee"><span>Mint limit</span><strong>{maxPerWallet} NFTs / wallet</strong></div>
@@ -345,7 +345,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
             </div>
 
             <div className="quantity-control">
-              <button type="button" disabled={quantity <= 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}>âˆ’</button>
+              <button type="button" disabled={quantity <= 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
               <span>{quantity}</span>
               <button type="button" disabled={quantity >= remaining || remaining <= 0} onClick={() => setQuantity(q => Math.min(remaining, q + 1))}>+</button>
             </div>
@@ -358,9 +358,9 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
               onClick={mintNFT}
             >
               {loading
-                ? 'Transaction pendingâ€¦'
+                ? 'Transaction pending…'
                 : wallet
-                  ? 'Mint VOID PASS â†—'
+                  ? 'Mint VOID PASS ↗'
                   : 'Connect wallet to mint'}
             </button>
 
@@ -496,8 +496,8 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
         <p style={{ textAlign: "center", marginTop: "24px" }}><a href="/learn/">Explore all educational guides</a> <a href="/privacy-policy.html">Full Privacy Policy</a> | <a href="/terms.html">Terms of Use</a></p>
       </section>
 <footer>
-          <div className="brand">âœ¦ VOID<span>PASS</span></div>
-          <p>Â© 2026 VOID PASS Â· BUILT ON BNB CHAIN</p>
+          <div className="brand">✦ VOID<span>PASS</span></div>
+          <p>© 2026 VOID PASS · BUILT ON BNB CHAIN</p>
         
           <div className="nav-links">
             <a href="#about">About</a>
