@@ -203,11 +203,11 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
       const paidQuantity = Math.max(0, quantity - freeQuantity)
       const totalFee = fee * BigInt(paidQuantity)
 
-      setStatus('Confirm the mint transaction in your wallet…')
+      setStatus('Confirm the mint transaction in your walletâ€¦')
 
       const tx = await contract.mint(quantity, { value: totalFee })
 
-      setStatus('Transaction submitted. Waiting for confirmation…')
+      setStatus('Transaction submitted. Waiting for confirmationâ€¦')
       await tx.wait()
 
       setStatus('Mint successful! Your VOID PASS has been minted.')
@@ -255,7 +255,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
   return (
     <div className="app">
       <nav className="navbar">
-        <div className="brand">✦ VOID<span>PASS</span></div>
+        <div className="brand">âœ¦ VOID<span>PASS</span></div>
         <div className="nav-links">
           <a href="#home">Home</a>
           <a href="#collection">Collection</a>
@@ -294,7 +294,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
             <h1>CLAIM YOUR<br/><span>VOID PASS<br/><span className="hero-and">AND</span> TOKEN</span></h1>
             <p className="description">
               A new identity on the blockchain. Mint your exclusive Void Pass NFT.
-              No mint price — just a small service fee.
+              No mint price â€” just a small service fee.
             </p>
             <div className="buttons">
               <a href="#mint" className="primary">MINT</a>
@@ -310,10 +310,10 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
           <div className="hero-right" id="collection">
             <div className="nft-card">
               <div className="card-top"><span>VOID PASS</span><span>001 / 10000</span></div>
-              <div className="orb"><div className="orb-inner">✦</div></div>
+              <div className="orb"><div className="orb-inner">âœ¦</div></div>
               <div className="card-bottom"><small>COLLECTION</small><h2>Genesis Void</h2></div>
             </div>
-            <div className="floating tag1">✧ DIGITAL COLLECTIBLE</div>
+            <div className="floating tag1">âœ§ DIGITAL COLLECTIBLE</div>
             <div className="floating tag2">BNB SMART CHAIN</div>
           </div>
         </section>
@@ -334,7 +334,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
               <div style={{ width: `${maxSupply ? (totalMinted / maxSupply) * 100 : 0}%` }}></div>
             </div>
 
-            <div className="fee"><span>NFT mint price</span><strong>FREE · 0 BNB</strong></div>
+            <div className="fee"><span>NFT mint price</span><strong>FREE Â· 0 BNB</strong></div>
 
             <div className="fee"><span>Network</span><strong>BNB Smart Chain Mainnet</strong></div>
             <div className="fee"><span>Mint limit</span><strong>{maxPerWallet} NFTs / wallet</strong></div>
@@ -345,7 +345,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
             </div>
 
             <div className="quantity-control">
-              <button type="button" disabled={quantity <= 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
+              <button type="button" disabled={quantity <= 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}>âˆ’</button>
               <span>{quantity}</span>
               <button type="button" disabled={quantity >= remaining || remaining <= 0} onClick={() => setQuantity(q => Math.min(remaining, q + 1))}>+</button>
             </div>
@@ -358,9 +358,9 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
               onClick={mintNFT}
             >
               {loading
-                ? 'Transaction pending…'
+                ? 'Transaction pendingâ€¦'
                 : wallet
-                  ? 'Mint VOID PASS ↗'
+                  ? 'Mint VOID PASS â†—'
                   : 'Connect wallet to mint'}
             </button>
 
@@ -487,17 +487,17 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
           <p>Practical guides to NFTs, BNB Smart Chain, gas fees, wallet security and minting.</p>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "16px" }}>
-          <a href="/learn/what-is-an-nft.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>What Is an NFT?</h3><p>Learn what NFTs are, how blockchain ownership works, what metadata means, and what to check before buying or minting an NFT.</p><span>Read guide ?</span></a>
-          <a href="/learn/bnb-smart-chain-guide.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>A Beginner's Guide to BNB Smart Chain</h3><p>A beginner-friendly guide to BNB Smart Chain, network settings, wallet addresses, smart contracts, explorers and transaction confirmations.</p><span>Read guide ?</span></a>
-          <a href="/learn/bnb-gas-fees-explained.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>Understanding BNB Smart Chain Gas Fees</h3><p>Understand blockchain gas, gas limits, network fees, failed transactions and why a free NFT mint may still require BNB.</p><span>Read guide ?</span></a>
-          <a href="/learn/wallet-security-for-nft-users.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>Wallet Security for NFT Collectors</h3><p>Protect your wallet while minting NFTs. Learn about recovery phrases, malicious signatures, approvals, fake sites and transaction checks.</p><span>Read guide ?</span></a>
-          <a href="/learn/how-to-mint-an-nft.html" style={{ display: "block", padding: "20px", border: "1px solid #51456b", borderRadius: "14px", textDecoration: "none", color: "inherit" }}><h3>How to Mint an NFT: Step by Step</h3><p>Learn the NFT minting process, wallet connection, network checks, gas fees, transaction confirmation and how to verify your new NFT.</p><span>Read guide ?</span></a>
+          <a href='/learn/what-is-an-nft.html' className='learning-card'><img src='/learn/images/nft.svg' alt='NFT digital artwork' loading='lazy' /><div className='learning-card-content'><h3>What Is an NFT?</h3><p>Learn what NFTs are, how blockchain ownership works, what metadata means, and what to check before buying or minting an NFT.</p><span>Read guide →</span></div></a>
+          <a href='/learn/bnb-smart-chain-guide.html' className='learning-card'><img src='/learn/images/chain.svg' alt='BNB Smart Chain illustration' loading='lazy' /><div className='learning-card-content'><h3>A Beginner's Guide to BNB Smart Chain</h3><p>A beginner-friendly guide to BNB Smart Chain, network settings, wallet addresses, smart contracts, explorers and transaction confirmations.</p><span>Read guide →</span></div></a>
+          <a href='/learn/bnb-gas-fees-explained.html' className='learning-card'><img src='/learn/images/gas.svg' alt='Blockchain gas fee illustration' loading='lazy' /><div className='learning-card-content'><h3>Understanding BNB Smart Chain Gas Fees</h3><p>Understand blockchain gas, gas limits, network fees, failed transactions and why a free NFT mint may still require BNB.</p><span>Read guide →</span></div></a>
+          <a href='/learn/wallet-security-for-nft-users.html' className='learning-card'><img src='/learn/images/security.svg' alt='Wallet security shield' loading='lazy' /><div className='learning-card-content'><h3>Wallet Security for NFT Collectors</h3><p>Protect your wallet while minting NFTs. Learn about recovery phrases, malicious signatures, approvals, fake sites and transaction checks.</p><span>Read guide →</span></div></a>
+          <a href='/learn/how-to-mint-an-nft.html' className='learning-card'><img src='/learn/images/mint.svg' alt='NFT minting illustration' loading='lazy' /><div className='learning-card-content'><h3>How to Mint an NFT: Step by Step</h3><p>Learn the NFT minting process, wallet connection, network checks, gas fees, transaction confirmation and how to verify your new NFT.</p><span>Read guide →</span></div></a>
         </div>
-        <p style={{ textAlign: "center", marginTop: "24px" }}><a href="/learn/">Explore all educational guides</a> ? <a href="/privacy-policy.html">Full Privacy Policy</a> | <a href="/terms.html">Terms of Use</a></p>
+        <p style={{ textAlign: "center", marginTop: "24px" }}><a href="/learn/">Explore all educational guides</a> <a href="/privacy-policy.html">Full Privacy Policy</a> | <a href="/terms.html">Terms of Use</a></p>
       </section>
 <footer>
-          <div className="brand">✦ VOID<span>PASS</span></div>
-          <p>© 2026 VOID PASS · BUILT ON BNB CHAIN</p>
+          <div className="brand">âœ¦ VOID<span>PASS</span></div>
+          <p>Â© 2026 VOID PASS Â· BUILT ON BNB CHAIN</p>
         
           <div className="nav-links">
             <a href="#about">About</a>
@@ -517,8 +517,3 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
 }
 
 export default App
-
-
-
-
-

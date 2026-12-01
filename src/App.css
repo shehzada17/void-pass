@@ -715,3 +715,47 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* VOIDPass Learning Center cards */
+#learning-center .learning-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  background: linear-gradient(160deg, #151220, #0d0b14);
+  border: 1px solid #51456b;
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+#learning-center .learning-card:hover {
+  transform: translateY(-5px);
+  border-color: #a78bfa;
+  box-shadow: 0 12px 32px rgba(120, 77, 243, .16);
+}
+#learning-center .learning-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+#learning-center .learning-card .learning-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+#learning-center .learning-card h3 {
+  margin: 0 0 12px;
+  color: #e5d9ff;
+}
+#learning-center .learning-card p {
+  line-height: 1.7;
+  color: #b9b4c8;
+}
+#learning-center .learning-card span {
+  margin-top: auto;
+  padding-top: 12px;
+  color: #b9a4ff;
+  font-weight: 700;
+}
