@@ -539,3 +539,18 @@ footer {
   .void-rewards-grid { gap: 9px; }
   .void-reward-stat { padding: 14px 12px; }
 }
+
+
+/* VOIDPass hero action polish */
+.hero .buttons { gap: 10px; }
+.hero .buttons a { min-width: 118px; text-align: center; font-weight: 600; }
+
+@media (max-width: 550px) {
+  .hero .buttons { gap: 8px; }
+  .hero .buttons a {
+    min-width: 0;
+    flex: 1 1 28%;
+    padding: 13px 10px;
+    font-size: 11px;
+  }
+}

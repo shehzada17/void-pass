@@ -230,7 +230,7 @@ function App() {
         <div className="nav-links">
           <a href="#home">Home</a>
           <a href="#collection">Collection</a>
-          <a href="#mint">Mint</a><a href="#prompt">Prompt</a>
+          <a href="#mint">Mint</a><a href="#rewards">Claim Token</a><a href="#prompt">Prompt</a>
           <a href="#guide">NFT Guide</a>
           <a href="#faq">FAQ</a>
         </div>
@@ -261,15 +261,16 @@ function App() {
       <main id="home">
         <section className="hero">
           <div className="hero-left">
-            <div className="eyebrow">● BNB CHAIN · DIGITAL COLLECTION</div>
-            <h1>CLAIM YOUR<br/><span>VOID PASS.</span></h1>
+            <div className="eyebrow">BNB CHAIN | DIGITAL COLLECTION</div>
+            <h1>CLAIM YOUR<br/><span>VOID PASS</span><br/>AND TOKEN</h1>
             <p className="description">
               A new identity on the blockchain. Mint your exclusive Void Pass NFT.
               No mint price — just a small service fee.
             </p>
             <div className="buttons">
-              <a href="#mint" className="primary">Explore & Mint ↗</a>
-              <a href="#collection" className="secondary">Discover collection</a>
+              <a href="#mint" className="primary">MINT</a>
+              <a href="#rewards" className="secondary">CLAIM TOKEN</a>
+              <a href="#prompt" className="secondary">AGENT</a>
             </div>
             <div className="stats">
               <div><strong>{maxSupply.toLocaleString()}</strong><small>TOTAL SUPPLY</small></div>
