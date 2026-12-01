@@ -294,7 +294,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
             <h1>CLAIM YOUR<br/><span>VOID PASS<br/><span className="hero-and">AND</span> TOKEN</span></h1>
             <p className="description">
               A new identity on the blockchain. Mint your exclusive Void Pass NFT.
-              No mint price — just a small service fee.
+              Your first NFT is free. Additional NFTs cost 0.00018 BNB each; network gas is separate.
             </p>
             <div className="buttons">
               <a href="#mint" className="primary">MINT</a>
@@ -303,7 +303,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
             </div>
             <div className="stats">
               <div><strong>{maxSupply.toLocaleString()}</strong><small>TOTAL SUPPLY</small></div>
-              <div><strong>0 BNB</strong><small>NFT MINT PRICE</small></div>
+              <div><strong>FIRST FREE</strong><small>NFT PER WALLET</small></div>
             </div>
           </div>
 
@@ -323,7 +323,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
           <div className="mint-card">
             <div className="mint-heading">
               <div><small>THE MINT</small><h2>Claim your pass</h2></div>
-              <span className="badge">FREE NFT</span>
+              <span className="badge">FIRST NFT FREE</span>
             </div>
 
             <div className="progress-text">
@@ -334,7 +334,8 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
               <div style={{ width: `${maxSupply ? (totalMinted / maxSupply) * 100 : 0}%` }}></div>
             </div>
 
-            <div className="fee"><span>NFT mint price</span><strong>FREE · 0 BNB</strong></div>
+            <div className="fee"><span>First NFT per wallet</span><strong>FREE · 0 BNB</strong></div>
+            <div className="fee"><span>Additional NFTs</span><strong>0.00018 BNB each</strong></div>
 
             <div className="fee"><span>Network</span><strong>BNB Smart Chain Mainnet</strong></div>
             <div className="fee"><span>Mint limit</span><strong>{maxPerWallet} NFTs / wallet</strong></div>
@@ -345,9 +346,9 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
             </div>
 
             <div className="quantity-control">
-              <button type="button" disabled={quantity <= 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
+              <button type="button" aria-label="Decrease mint quantity" disabled={quantity <= 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
               <span>{quantity}</span>
-              <button type="button" disabled={quantity >= remaining || remaining <= 0} onClick={() => setQuantity(q => Math.min(remaining, q + 1))}>+</button>
+              <button type="button" aria-label="Increase mint quantity" disabled={quantity >= remaining || remaining <= 0} onClick={() => setQuantity(q => Math.min(remaining, q + 1))}>+</button>
             </div>
 
 

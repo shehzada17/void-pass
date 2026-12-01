@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BrowserProvider, JsonRpcProvider, Contract, formatEther } from 'ethers'
 import {
   VOID_TOKEN_ADDRESS,
@@ -239,7 +239,7 @@ export default function RewardsPanel({ wallet, onConnect }: Props) {
           <small style={{ display: 'block', color: '#a78bff', marginBottom: '10px' }}>OFFICIAL VOID TOKEN CONTRACT | BNB SMART CHAIN</small>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
             <code style={{ color: '#ffffff', overflowWrap: 'anywhere' }}>{VOID_TOKEN_ADDRESS}</code>
-            <button type="button" className="void-refresh-btn" onClick={copyTokenAddress}>{tokenCopied ? "COPIED ?" : "COPY ADDRESS"}</button>
+            <button type="button" className="void-refresh-btn" onClick={copyTokenAddress}>{tokenCopied ? "COPIED!" : "COPY ADDRESS"}</button>
           </div>
           <small style={{ display: 'block', color: '#9997a8', marginTop: '10px' }}>Use this address to import VOID Token manually into your wallet. Verify the network is BNB Smart Chain Mainnet.</small>
         </div>
