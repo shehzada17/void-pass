@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserProvider, JsonRpcProvider, Contract, formatEther } from 'ethers'
+import { appKit, ensureBscNetwork } from './wallet'
 import {
   VOID_TOKEN_ADDRESS,
   VOID_REWARDS_ADDRESS,
@@ -8,7 +9,6 @@ import {
 } from './rewards'
 
 const RPC_URL = 'https://bsc-dataseed.bnbchain.org'
-const CHAIN_ID = '0x38'
 const NFT_ADDRESS = '0xa4A7b50a04a288c52C41dB2f93c56e69f04F8775'
 
 const NFT_ABI = [
@@ -119,28 +119,18 @@ export default function RewardsPanel({ wallet, onConnect }: Props) {
       return
     }
 
-    if (!window.ethereum) {
-      setError('No compatible wallet detected.')
-      return
-    }
-
     try {
       setBusy(true)
+      setMessage('Connecting to BNB Smart Chain...')
 
-      const chainId = await window.ethereum.request({
-        method: 'eth_chainId',
-      })
+      await ensureBscNetwork()
 
-      if (chainId !== CHAIN_ID) {
-        setMessage('Switching to BNB Smart Chain...')
-
-        await window.ethereum.request({
-          method: 'wallet_switchEthereumChain',
-          params: [{ chainId: CHAIN_ID }],
-        })
+      const walletProvider = appKit.getWalletProvider()
+      if (!walletProvider) {
+        throw new Error('Please connect your wallet first.')
       }
 
-      const provider = new BrowserProvider(window.ethereum as never)
+      const provider = new BrowserProvider(walletProvider as never)
       const signer = await provider.getSigner()
       const signerAddress = await signer.getAddress()
 

@@ -3,19 +3,10 @@ import { useEffect, useState } from 'react'
 import { BrowserProvider, JsonRpcProvider, Contract } from 'ethers'
 import './App.css'
 import { CONTRACT_ADDRESS, CONTRACT_ABI } from './contract'
+import { appKit, connectWalletAddress, ensureBscNetwork } from './wallet'
 import RewardsPanel from './RewardsPanel'
 
-declare global {
-  interface Window {
-    ethereum?: {
-      request: (args: { method: string; params?: unknown[] }) => Promise<unknown>
-      on?: (event: string, callback: (...args: unknown[]) => void) => void
-      removeListener?: (event: string, callback: (...args: unknown[]) => void) => void
-    }
-  }
-}
 
-const CHAIN_ID = '0x38'
 const RPC_URL = 'https://bsc-dataseed.bnbchain.org'
 
 function App() {
@@ -67,7 +58,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
   async function getContract(readOnly = false) {
     const provider = readOnly
       ? new JsonRpcProvider(RPC_URL)
-      : new BrowserProvider(window.ethereum as never)
+      : new BrowserProvider(appKit.getWalletProvider() as never)
 
     if (readOnly) {
       return new Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider)
@@ -78,51 +69,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
   }
 
   async function ensureMainnet() {
-    if (!window.ethereum) {
-      throw new Error('Browser wallet not detected. Install a compatible wallet.')
-    }
-
-    const chainId = await window.ethereum.request({
-      method: 'eth_chainId',
-    })
-
-    if (chainId !== CHAIN_ID) {
-      try {
-        await window.ethereum.request({
-          method: 'wallet_switchEthereumChain',
-          params: [{ chainId: CHAIN_ID }],
-        })
-      } catch (switchError: unknown) {
-        const error = switchError as { code?: number }
-
-        if (error.code === 4902) {
-          await window.ethereum.request({
-            method: 'wallet_addEthereumChain',
-            params: [{
-              chainId: CHAIN_ID,
-              chainName: 'BNB Smart Chain Mainnet',
-              nativeCurrency: {
-                name: 'BNB',
-                symbol: 'BNB',
-                decimals: 18,
-              },
-              rpcUrls: [RPC_URL],
-              blockExplorerUrls: ['https://bscscan.com'],
-            }],
-          })
-        } else {
-          throw switchError
-        }
-      }
-    }
-
-    const confirmedChain = await window.ethereum.request({
-      method: 'eth_chainId',
-    })
-
-    if (confirmedChain !== CHAIN_ID) {
-      throw new Error('Please switch your wallet to BNB Smart Chain Mainnet.')
-    }
+    await ensureBscNetwork()
   }
 
   async function refreshData(account?: string) {
@@ -156,22 +103,11 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
     setWalletError('')
     setStatus('')
 
-    if (!window.ethereum) {
-      setWalletError('Wallet not detected. Please install a compatible wallet.')
-      return
-    }
-
     try {
-      await ensureMainnet()
-
-      const accounts = await window.ethereum.request({
-        method: 'eth_requestAccounts',
-      }) as string[]
-
-      if (accounts.length > 0) {
-        setWallet(accounts[0])
-        await refreshData(accounts[0])
-      }
+      const address = await connectWalletAddress()
+      await ensureBscNetwork()
+      setWallet(address)
+      await refreshData(address)
     } catch (error: unknown) {
       setWalletError(
         error instanceof Error ? error.message : 'Wallet connection failed.'
@@ -223,30 +159,34 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
   }
 
   useEffect(() => {
-    refreshData(wallet || undefined)
+    const currentAccount = appKit.getAccount('eip155')
+    const initialWallet =
+      currentAccount?.isConnected ? currentAccount.address || '' : ''
 
-    const handleAccountsChanged = (...args: unknown[]) => {
-      const accounts = args[0] as string[]
-      const newWallet = accounts?.[0] || ''
+    setWallet(initialWallet)
+    refreshData(initialWallet || undefined)
+
+    const unsubscribeAccount = appKit.subscribeAccount((account) => {
+      const newWallet =
+        account.isConnected ? account.address || '' : ''
+
       setWallet(newWallet)
       setMintedCount(0)
-      if (newWallet) refreshData(newWallet)
-    }
+      refreshData(newWallet || undefined)
+    }, 'eip155')
 
-    const handleChainChanged = () => {
+    const unsubscribeNetwork = appKit.subscribeNetwork(() => {
       setWalletError('')
       setStatus('')
-      refreshData(wallet || undefined)
-    }
-
-    window.ethereum?.on?.('accountsChanged', handleAccountsChanged)
-    window.ethereum?.on?.('chainChanged', handleChainChanged)
+      const account = appKit.getAccount('eip155')
+      refreshData(account?.isConnected ? account.address : undefined)
+    })
 
     return () => {
-      window.ethereum?.removeListener?.('accountsChanged', handleAccountsChanged)
-      window.ethereum?.removeListener?.('chainChanged', handleChainChanged)
+      unsubscribeAccount()
+      unsubscribeNetwork()
     }
-  }, [wallet])
+  }, [])
 
   useEffect(() => {
     setQuantity(q => Math.min(Math.max(1, q), Math.max(1, remaining)))
@@ -300,6 +240,7 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
               <a href="#mint" className="primary">MINT</a>
               <a href="#rewards" className="secondary">CLAIM TOKEN</a>
               <a href="#prompt" className="secondary">AGENT</a>
+              <a href="/downloads/VOIDPass.apk" className="secondary" download="VOIDPass.apk">DOWNLOAD APK</a>
             </div>
             <div className="stats">
               <div><strong>{maxSupply.toLocaleString()}</strong><small>TOTAL SUPPLY</small></div>
