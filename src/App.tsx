@@ -240,7 +240,10 @@ STRICT RULE: FREE NFT ONLY. Never spend mint funds on my behalf.`;
               <a href="#mint" className="primary">MINT</a>
               <a href="#rewards" className="secondary">CLAIM TOKEN</a>
               <a href="#prompt" className="secondary">AGENT</a>
-              <a href="/downloads/VOIDPass.apk" className="secondary" download="VOIDPass.apk">DOWNLOAD APK</a>
+              <a href="/downloads/VOIDPass.apk" className="secondary" download="VOIDPass.apk" title="Android only. Allow installation from this source if prompted." style={{display:"flex",flexDirection:"column",lineHeight:1.3}}>
+  <span>DOWNLOAD APK</span>
+  <span style={{fontSize:"11px",fontWeight:400,opacity:0.85}}>Android · Version 1.0 · 2.64 MB</span>
+</a>
             </div>
             <div className="stats">
               <div><strong>{maxSupply.toLocaleString()}</strong><small>TOTAL SUPPLY</small></div>
