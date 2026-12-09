@@ -882,3 +882,14 @@ footer {
     gap: 18px;
   }
 }
+
+/* Center all VOIDPass hero action button labels */
+.hero .buttons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  line-height: 1.3;
+}
+
